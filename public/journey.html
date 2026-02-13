@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="description" content="12-Week Growth Journey – NACOSS Queens">
+    <title>Growth Journey – NACOSS Queens</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .journey-page {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .journey-hero {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 4rem 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+        }
+        .journey-hero h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .journey-hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card-large {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            border-top: 4px solid var(--accent-blue);
+            transition: var(--transition);
+        }
+        .stat-card-large:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .stat-value-large {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+        .stat-label-large {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .current-week-section {
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.1) 0%, rgba(30, 58, 95, 0.1) 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            border: 2px solid var(--accent-blue);
+        }
+        .week-header-large {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .week-number-large {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .week-number-large::before {
+            content: '';
+            width: 4px;
+            height: 60px;
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+        .week-status-badge {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .status-ready {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-progress {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .week-title-large {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            color: var(--primary-navy);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .week-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .week-info-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .week-info-card h4 {
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .week-info-card h4 i {
+            color: var(--accent-blue);
+        }
+        .week-info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .week-info-card li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        .week-info-card li:last-child {
+            border-bottom: none;
+        }
+        .challenge-card-large {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--accent-blue);
+            margin-top: 2rem;
+        }
+        .challenge-header-large {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .challenge-title-large {
+            font-size: 1.75rem;
+            color: var(--primary-navy);
+            font-weight: 700;
+        }
+        .points-badge-large {
+            background: var(--accent-gold);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .challenge-description-large {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .skill-tag {
+            background: var(--bg-light);
+            color: var(--accent-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            border: 2px solid var(--accent-blue);
+        }
+        .start-challenge-btn-large {
+            width: 100%;
+            padding: 1.25rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .start-challenge-btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+        .start-challenge-btn-large:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .weeks-timeline {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3rem;
+        }
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .timeline-header h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .timeline-item {
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+        }
+        .timeline-item.completed {
+            border-color: var(--accent-gold);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(212, 175, 55, 0.02) 100%);
+        }
+        .timeline-item.current {
+            border-color: var(--accent-blue);
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.1) 0%, rgba(49, 130, 206, 0.05) 100%);
+            box-shadow: var(--shadow-md);
+        }
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .timeline-item.current {
+            cursor: pointer;
+        }
+        .timeline-item.current:hover::after {
+            content: 'Click to view module';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-navy);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .personalized-insight-card {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .timeline-week {
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .timeline-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+        .badge-earned {
+            background: var(--accent-gold);
+            color: var(--text-primary);
+        }
+        .badge-locked {
+            background: var(--bg-gray);
+            color: var(--text-light);
+        }
+        .journey-actions-large {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        @media (max-width: 768px) {
+            .week-content-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .journey-hero {
+                padding: 3rem 2rem;
+            }
+            .week-header-large {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-rocket"></i>
+                    <h1 class="site-title">Growth Journey</h1>
+                </div>
+                <p class="site-subtitle">12-Week Transformation Program</p>
+            </div>
+        </header>
+
+        <main class="journey-page">
+            <!-- Hero Section -->
+            <div class="journey-hero">
+                <h1>Your 12-Week Growth Journey</h1>
+                <p>Transform your identity through structured weekly challenges, tech projects, and measurable growth tracking. Build your portfolio while developing self-awareness and technical skills.</p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview" id="statsOverview">
+                <div class="stat-card-large">
+                    <div class="stat-value-large" id="journeyProgressStat">0%</div>
+                    <div class="stat-label-large">Overall Progress</div>
+                </div>
+                <div class="stat-card-large">
+                    <div class="stat-value-large" id="totalPointsStat">0</div>
+                    <div class="stat-label-large">Total Points</div>
+                </div>
+                <div class="stat-card-large">
+                    <div class="stat-value-large" id="badgesEarnedStat">0</div>
+                    <div class="stat-label-large">Badges Earned</div>
+                </div>
+                <div class="stat-card-large">
+                    <div class="stat-value-large" id="skillIndexStat">0%</div>
+                    <div class="stat-label-large">Skill Index</div>
+                </div>
+            </div>
+
+            <!-- Current Week Section -->
+            <div class="current-week-section" id="currentWeekSection">
+                <div class="week-header-large">
+                    <div class="week-number-large">
+                        <span>Week <span id="currentWeekNumber">1</span></span>
+                    </div>
+                    <div class="week-status-badge" id="weekStatusBadge">Ready to Start</div>
+                </div>
+                
+                <h2 class="week-title-large" id="currentWeekTitle">Loading...</h2>
+                
+                <div class="week-content-grid">
+                    <!-- Week Information -->
+                    <div class="week-info-card">
+                        <h4><i class="fas fa-book"></i> Study Focus</h4>
+                        <ul id="weekStudyList"></ul>
+                    </div>
+                    <div class="week-info-card">
+                        <h4><i class="fas fa-film"></i> This Week's Activities</h4>
+                        <ul>
+                            <li><strong>Movie:</strong> <span id="weekMovie"></span></li>
+                            <li><strong>Activity:</strong> <span id="weekActivity"></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Challenge Card -->
+                <div class="challenge-card-large">
+                    <div class="challenge-header-large">
+                        <h3 class="challenge-title-large" id="challengeTitle">Tech Challenge</h3>
+                        <div class="points-badge-large" id="challengePoints">+50 Points</div>
+                    </div>
+                    <p class="challenge-description-large" id="challengeDescription"></p>
+                    <div class="skills-tags" id="challengeSkills"></div>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="action-btn btn-secondary" onclick="viewWeekModule()" style="flex: 1; min-width: 200px;">
+                            <i class="fas fa-book-open"></i>
+                            <span>View Week Module</span>
+                        </button>
+                        <button class="start-challenge-btn-large" id="startChallengeBtn" onclick="startCurrentChallenge()" style="flex: 1; min-width: 200px;">
+                            <i class="fas fa-play"></i>
+                            <span>Start Challenge</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weeks Timeline -->
+            <div class="weeks-timeline">
+                <div class="timeline-header">
+                    <h2>Your Journey Timeline</h2>
+                    <p style="color: var(--text-secondary);">Track your progress through all 12 weeks</p>
+                </div>
+                <div class="timeline-grid" id="timelineGrid"></div>
+            </div>
+
+            <!-- Personalized Insight -->
+            <div class="personalized-insight-card" id="personalizedInsight" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%); padding: 2rem; border-radius: 16px; border-left: 4px solid var(--accent-gold); margin-bottom: 2rem; text-align: center;">
+                <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                <p style="font-size: 1.2rem; font-style: italic; color: var(--text-primary); line-height: 1.8;" id="insightText"></p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="journey-actions-large">
+                <button class="action-btn btn-primary" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Dashboard</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="window.location.href='journey-map.html'">
+                    <i class="fas fa-map"></i>
+                    <span>View Full Map</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="window.location.href='skill-index.html'">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Skill Index</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="generatePortfolio()">
+                    <i class="fas fa-download"></i>
+                    <span>Export Portfolio</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="generateReportCard()">
+                    <i class="fas fa-certificate"></i>
+                    <span>Generate Report Card</span>
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 NACOSS Queens Program. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+    <script src="growth-journey.js"></script>
+    <script src="portfolio-export.js"></script>
+    <script src="journey-page.js"></script>
+    <script src="mobile-nav.js"></script>
+</body>
+</html>

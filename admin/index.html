@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - Identity Matrix Assessment Analytics">
+    <title>Admin Dashboard – Identity Matrix</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-content">
+                <div class="header-title-section">
+                    <i class="fas fa-chart-bar"></i>
+                    <h1>Identity Matrix Dashboard</h1>
+                </div>
+                <p class="header-subtitle">NACOSS Queens Assessment Analytics</p>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalParticipants">0</h3>
+                    <p>Total Participants</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="avgScore">0</h3>
+                    <p>Average Score</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="topQueenType">-</h3>
+                    <p>Most Common Type</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="todaySubmissions">0</h3>
+                    <p>Today's Submissions</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by name, department, or identity type..." onkeyup="filterSubmissions()">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterByType('all')">All Types</button>
+                <button class="filter-btn" onclick="filterByType('The Focused Architect')">Focused Architect</button>
+                <button class="filter-btn" onclick="filterByType('The Rising Leader')">Rising Leader</button>
+                <button class="filter-btn" onclick="filterByType('The Strategic Queen')">Strategic Queen</button>
+                <button class="filter-btn" onclick="filterByType('The Emotional Guardian')">Emotional Guardian</button>
+                <button class="filter-btn" onclick="filterByType('The Silent Builder')">Silent Builder</button>
+            </div>
+            <button class="export-btn" onclick="exportToCSV()">
+                <i class="fas fa-download"></i>
+                <span>Export to CSV</span>
+            </button>
+        </div>
+
+        <div class="leaderboard-section">
+            <h2>
+                <i class="fas fa-trophy"></i>
+                Top 10 Leaderboard
+            </h2>
+            <div id="leaderboard" class="leaderboard-list"></div>
+        </div>
+
+        <div class="submissions-section">
+            <h2>
+                <i class="fas fa-list"></i>
+                All Submissions
+            </h2>
+            <div class="table-container">
+                <table id="submissionsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Entry Number</th>
+                            <th>Department</th>
+                            <th>Level</th>
+                            <th>Score</th>
+                            <th>Identity Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 40px;">
+                                <div class="loader"></div>
+                                <p>Loading submissions...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../public/app.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        // Ensure quizData and queenTypes are available
+        if (typeof quizData === 'undefined' || typeof queenTypes === 'undefined') {
+            console.warn('quizData or queenTypes not loaded. Admin dashboard may have limited functionality.');
+        }
+    </script>
+</body>
+</html>

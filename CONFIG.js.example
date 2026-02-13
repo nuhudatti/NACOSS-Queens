@@ -1,0 +1,24 @@
+// Google Forms Configuration
+// Copy this file to CONFIG.js and fill in your details
+
+const GOOGLE_FORM_CONFIG = {
+    // Your Google Form URL (get from Google Forms → Send → Link)
+    formUrl: 'YOUR_GOOGLE_FORM_URL_HERE',
+    
+    // Entry IDs for each field (find by inspecting your Google Form)
+    entryIds: {
+        name: 'entry.XXXXXXXXX',           // Full Name field
+        department: 'entry.XXXXXXXXX',     // Department field
+        level: 'entry.XXXXXXXXX',          // Level field
+        entryNumber: 'entry.XXXXXXXXX',    // Entry Number field
+        totalScore: 'entry.XXXXXXXXX',    // Total Score field
+        queenType: 'entry.XXXXXXXXX',      // Identity Type field
+        answers: 'entry.XXXXXXXXX',        // All Answers field
+        timestamp: 'entry.XXXXXXXXX'      // Submission Date field
+    }
+};
+
+// To use this config:
+// 1. Copy this file to CONFIG.js
+// 2. Fill in your Google Form URL and entry IDs
+// 3. Update quiz.js to import from CONFIG.js instead of hardcoding

@@ -1,0 +1,28 @@
+{
+  "name": "nacoss-queens-identity-matrix",
+  "version": "2.0.0",
+  "description": "Identity Matrix - NACOSS Queens Self-Awareness Assessment System (Static Version)",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "npx serve public",
+    "dev": "npx serve public"
+  },
+  "keywords": [
+    "nacoss",
+    "queens",
+    "identity",
+    "quiz",
+    "self-awareness",
+    "assessment",
+    "static-site"
+  ],
+  "author": "Miss Jennifer Ufedo Sunday",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "your-repo-url-here"
+  }
+}

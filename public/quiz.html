@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="description" content="Identity Matrix Assessment - Answer 15 questions to discover your identity pattern">
+    <title>Assessment – Identity Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- User Info Form (First Step) -->
+        <div id="userInfoSection" class="form-section">
+            <div class="form-header">
+                <h2 class="quiz-title">
+                    <i class="fas fa-user-circle"></i> Participant Information
+                </h2>
+                <p class="form-subtitle">Please provide your details to begin the assessment</p>
+            </div>
+            <form id="userInfoForm">
+                <div class="form-group">
+                    <label class="form-label" for="fullName">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="department">
+                        <i class="fas fa-building"></i> Department
+                    </label>
+                    <input type="text" id="department" class="form-input" placeholder="e.g., Computer Science" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="level">
+                        <i class="fas fa-layer-group"></i> Level
+                    </label>
+                    <select id="level" class="form-select" required>
+                        <option value="">Select your level</option>
+                        <option value="100">100 Level</option>
+                        <option value="200">200 Level</option>
+                        <option value="300">300 Level</option>
+                        <option value="400">400 Level</option>
+                        <option value="500">500 Level</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="entryNumber">
+                        <i class="fas fa-id-card"></i> Entry Number / Registration Number
+                    </label>
+                    <input type="text" id="entryNumber" class="form-input" placeholder="Enter your entry/registration number" required>
+                </div>
+                <button type="submit" class="primary-button" style="width: 100%; margin-top: 1rem;">
+                    <span>Start Assessment</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" style="display: none;">
+            <div class="quiz-header">
+                <h2 class="quiz-title">Identity Matrix Assessment</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">Question 1 of 15</p>
+            </div>
+
+            <div class="question-card" id="questionCard">
+                <div class="question-number" id="questionNumber">Question 1</div>
+                <h3 class="question-text" id="questionText"></h3>
+                <ul class="options-list" id="optionsList"></ul>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-prev" id="prevBtn" onclick="previousQuestion()" style="display: none;">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Previous</span>
+                </button>
+                <button class="nav-btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>
+                    <span>Next</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-submit" id="submitBtn" onclick="submitQuiz()" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Submit Assessment</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="quiz.js"></script>
+    <script src="mobile-nav.js"></script>
+</body>
+</html>

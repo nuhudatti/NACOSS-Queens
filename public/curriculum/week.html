@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="description" content="NACOSS Queens – Week module. Study, Watch, Activity, Reflect, Challenge.">
+    <title>Week – Learning Trail</title>
+    <link rel="stylesheet" href="curriculum.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="week-page">
+    <nav class="back-bar">
+        <a href="#" id="backToTrail"><i class="fas fa-arrow-left"></i> Trail</a>
+    </nav>
+
+    <header class="week-hero">
+        <span class="week-badge" id="weekBadge">Week 1</span>
+        <div class="icon-hero"><i class="fas fa-brain" id="weekIcon"></i></div>
+        <h1 id="weekTitle">Loading…</h1>
+        <p class="one-liner" id="weekOneLiner"></p>
+    </header>
+
+    <section class="flow-section">
+        <h2 class="flow-title">This week in 5 steps</h2>
+        <div class="flow-diagram" id="flowDiagram">
+            <div class="flow-step"><i class="fas fa-book-open"></i><span>Study</span></div>
+            <span class="flow-arrow"><i class="fas fa-chevron-right"></i></span>
+            <div class="flow-step"><i class="fas fa-film"></i><span>Watch</span></div>
+            <span class="flow-arrow"><i class="fas fa-chevron-right"></i></span>
+            <div class="flow-step"><i class="fas fa-tasks"></i><span>Activity</span></div>
+            <span class="flow-arrow"><i class="fas fa-chevron-right"></i></span>
+            <div class="flow-step"><i class="fas fa-lightbulb"></i><span>Reflect</span></div>
+            <span class="flow-arrow"><i class="fas fa-chevron-right"></i></span>
+            <div class="flow-step"><i class="fas fa-star"></i><span>Challenge</span></div>
+        </div>
+    </section>
+
+    <section class="key-points">
+        <div class="section-label">At a glance</div>
+        <div class="key-grid" id="keyGrid"></div>
+    </section>
+
+    <div id="videoBlock"></div>
+
+    <div class="takeaway-box">
+        <div class="takeaway-label">One takeaway</div>
+        <p class="takeaway-text" id="takeawayText"></p>
+    </div>
+
+    <div class="trail-cta">
+        <a href="#" id="doChallenge" class="btn btn-primary">
+            <i class="fas fa-rocket"></i>
+            Do this week’s challenge
+        </a>
+        <a href="../week-module.html" id="fullModule" class="btn btn-secondary">
+            <i class="fas fa-book-open"></i>
+            Full module (study + reflect)
+        </a>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="#" id="prevWeek" class="btn btn-secondary" style="flex: 1; min-width: 120px;"><i class="fas fa-chevron-left"></i> Prev</a>
+            <a href="#" id="nextWeek" class="btn btn-secondary" style="flex: 1; min-width: 120px;">Next <i class="fas fa-chevron-right"></i></a>
+        </div>
+    </div>
+
+    <script src="../growth-journey.js"></script>
+    <script src="curriculum.js"></script>
+    <script>
+        (function() {
+            var w = Math.min(12, Math.max(1, parseInt(new URLSearchParams(window.location.search).get('w'), 10) || 1));
+            document.getElementById('fullModule').href = '../week-module.html?week=' + w;
+        })();
+    </script>
+</body>
+</html>

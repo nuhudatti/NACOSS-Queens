@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="description" content="NACOSS Queens – Full system guide for Miss Jennifer. Flow, features, and how to deliver.">
+    <title>System Guide – NACOSS Queens (For Miss Jennifer)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .guide-page { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+        .guide-hero {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-blue) 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+        .guide-hero h1 { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 0.5rem; }
+        .guide-hero .sub { opacity: 0.9; font-size: 1rem; }
+        .guide-section {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--accent-blue);
+        }
+        .guide-section.gold { border-left-color: var(--accent-gold); }
+        .guide-section h2 {
+            font-size: 1.25rem;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .guide-section h2 i { color: var(--accent-blue); }
+        .guide-section.gold h2 i { color: var(--accent-gold); }
+        .guide-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem 0.75rem;
+            margin: 1rem 0;
+        }
+        .guide-flow-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .guide-flow-step i { color: var(--accent-blue); }
+        .guide-flow-arrow { color: var(--text-light); font-size: 0.9rem; }
+        .guide-two-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+        @media (max-width: 600px) { .guide-two-paths { grid-template-columns: 1fr; } }
+        .guide-path-card {
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-light);
+        }
+        .guide-path-card h3 { font-size: 1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .guide-path-card p { font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+        .guide-list { padding-left: 1.25rem; margin: 0.5rem 0; }
+        .guide-list li { margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.5; }
+        .guide-tip {
+            background: rgba(212, 175, 55, 0.12);
+            border-left: 4px solid var(--accent-gold);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .guide-tip strong { display: block; margin-bottom: 0.35rem; color: var(--primary-navy); }
+        .guide-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+        .guide-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .guide-links a:hover { background: var(--accent-blue); }
+        .guide-week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 1rem; }
+        @media (min-width: 500px) { .guide-week-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 700px) { .guide-week-grid { grid-template-columns: repeat(4, 1fr); } }
+        .guide-week-pill {
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .guide-checklist { list-style: none; padding-left: 0; }
+        .guide-checklist li { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .guide-checklist li i { color: var(--accent-gold); margin-top: 0.2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-book-open"></i>
+                    <h1 class="site-title">System Guide</h1>
+                </div>
+                <p class="site-subtitle">For Miss Jennifer – NACOSS Queens</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="guide-page">
+                <!-- Welcome -->
+                <section class="guide-hero">
+                    <h1><i class="fas fa-crown"></i> Your Complete System Guide</h1>
+                    <p class="sub">Everything you need to understand the platform and deliver with confidence</p>
+                </section>
+
+                <!-- System flow -->
+                <section class="guide-section">
+                    <h2><i class="fas fa-route"></i> How the system flows</h2>
+                    <p style="margin-bottom: 0.5rem;">Students see this journey. One page leads to the next.</p>
+                    <div class="guide-flow">
+                        <span class="guide-flow-step"><i class="fas fa-home"></i> Landing</span>
+                        <span class="guide-flow-arrow"><i class="fas fa-chevron-right"></i></span>
+                        <span class="guide-flow-step"><i class="fas fa-th-large"></i> Dashboard</span>
+                        <span class="guide-flow-arrow"><i class="fas fa-chevron-right"></i></span>
+                        <span class="guide-flow-step"><i class="fas fa-brain"></i> Assessment <em>or</em></span>
+                        <span class="guide-flow-step"><i class="fas fa-rocket"></i> 12-Week Journey</span>
+                        <span class="guide-flow-arrow"><i class="fas fa-chevron-right"></i></span>
+                        <span class="guide-flow-step"><i class="fas fa-trophy"></i> Results / Progress</span>
+                    </div>
+                </section>
+
+                <!-- Two paths -->
+                <section class="guide-section">
+                    <h2><i class="fas fa-code-branch"></i> The two paths (no overwhelm)</h2>
+                    <p style="margin-bottom: 1rem;">Students choose one or both. You deliver the same content; the system supports both.</p>
+                    <div class="guide-two-paths">
+                        <div class="guide-path-card">
+                            <h3><i class="fas fa-brain"></i> Path 1: Identity Matrix</h3>
+                            <p>15 questions → score → Queen Type (e.g. Strategic Queen, Silent Builder). Results go to your Google Form. Great for a single session or first touch.</p>
+                        </div>
+                        <div class="guide-path-card">
+                            <h3><i class="fas fa-rocket"></i> Path 2: 12-Week Growth Journey</h3>
+                            <p>12 weeks, one theme per week: Study → Watch movie → Activity → Reflect → Challenge. Submissions go to a separate Google Form. Points, badges, portfolio.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Week flow -->
+                <section class="guide-section gold">
+                    <h2><i class="fas fa-calendar-week"></i> Each week in the journey</h2>
+                    <p>Every week follows the same structure. Students can see it in the <strong>Full Curriculum</strong> page or go week by week.</p>
+                    <div class="guide-flow" style="margin-top: 1rem;">
+                        <span class="guide-flow-step"><i class="fas fa-book-open"></i> Study</span>
+                        <span class="guide-flow-arrow">→</span>
+                        <span class="guide-flow-step"><i class="fas fa-film"></i> Watch</span>
+                        <span class="guide-flow-arrow">→</span>
+                        <span class="guide-flow-step"><i class="fas fa-tasks"></i> Activity</span>
+                        <span class="guide-flow-arrow">→</span>
+                        <span class="guide-flow-step"><i class="fas fa-lightbulb"></i> Reflect</span>
+                        <span class="guide-flow-arrow">→</span>
+                        <span class="guide-flow-step"><i class="fas fa-star"></i> Challenge</span>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">Weeks 1–12 are already filled with your framework (temperament, emotional triggers, identity, discipline, mindset, EI, visibility, antifragility, skill stacking, networking, branding, vision).</p>
+                    <div class="guide-week-grid">
+                        <span class="guide-week-pill">W1 Temperament</span>
+                        <span class="guide-week-pill">W2 Emotions</span>
+                        <span class="guide-week-pill">W3 Identity</span>
+                        <span class="guide-week-pill">W4 Discipline</span>
+                        <span class="guide-week-pill">W5 Mindset</span>
+                        <span class="guide-week-pill">W6 EI in Tech</span>
+                        <span class="guide-week-pill">W7 Visibility</span>
+                        <span class="guide-week-pill">W8 Antifragility</span>
+                        <span class="guide-week-pill">W9 Skills</span>
+                        <span class="guide-week-pill">W10 Network</span>
+                        <span class="guide-week-pill">W11 Brand</span>
+                        <span class="guide-week-pill">W12 Vision</span>
+                    </div>
+                </section>
+
+                <!-- Features at a glance -->
+                <section class="guide-section">
+                    <h2><i class="fas fa-th-list"></i> Features at a glance</h2>
+                    <ul class="guide-list">
+                        <li><strong>Landing page</strong> – Program intro, you, El Amin, DADDT, and “Get Started”.</li>
+                        <li><strong>Dashboard</strong> – Choice: Assessment or 12-Week Journey; progress summary; quick links (Results, Journey Map, Curriculum).</li>
+                        <li><strong>Identity Matrix</strong> – 15 questions, Queen Type result, submission to your first Google Form.</li>
+                        <li><strong>12-Week Journey</strong> – Journey map, current week, timeline; each week has a module (study, movie, activity, reflection, focus timer) and a challenge.</li>
+                        <li><strong>Full Curriculum</strong> – One page with all 12 weeks: content + “Miss Jennifer Explains” video slot per week (Cloudinary).</li>
+                        <li><strong>Challenges</strong> – Experience + reflection (no code); self-assessment; submission to your second Google Form; points and badges.</li>
+                        <li><strong>Videos</strong> – You can add one explainer video per week (Cloudinary). Optional poster image. Shows on week module, challenge page, and curriculum.</li>
+                        <li><strong>Portfolio & Report card</strong> – Students can export a simple portfolio and report card from the journey page.</li>
+                    </ul>
+                </section>
+
+                <!-- How to deliver -->
+                <section class="guide-section gold">
+                    <h2><i class="fas fa-chalkboard-teacher"></i> How to deliver (simple)</h2>
+                    <ul class="guide-checklist">
+                        <li><i class="fas fa-check-circle"></i><span><strong>Session 1:</strong> Share the landing link. Let them take the Identity Matrix. Discuss Queen Types and what they mean.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Ongoing:</strong> Point them to the Dashboard → 12-Week Journey. They do one week at a time: study, watch, activity, reflect, then submit the challenge.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Full view:</strong> Send “Full Curriculum” link when they want to see the whole 12 weeks and your video slots in one place.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>You:</strong> Check your two Google Forms (assessment + challenges) for submissions. No need to log into the app.</span></li>
+                    </ul>
+                </section>
+
+                <!-- Where you set things -->
+                <section class="guide-section">
+                    <h2><i class="fas fa-cog"></i> Where you set things (no coding)</h2>
+                    <p>Ask your developer to do these once; then you only add links or check forms.</p>
+                    <ul class="guide-list">
+                        <li><strong>Assessment submissions</strong> – Google Form 1. Setup guide: <code>GOOGLE_FORM_SETUP.md</code> in the project.</li>
+                        <li><strong>Challenge submissions</strong> – Google Form 2. Setup guide: <code>CHALLENGE_FORM_SETUP.md</code>.</li>
+                        <li><strong>Your explainer videos</strong> – In the code file <code>growth-journey.js</code>: <code>EXPLAINER_VIDEO_URLS</code> (one Cloudinary video URL per week). Optional: <code>EXPLAINER_VIDEO_POSTERS</code> (image URL per week). Your developer can paste the links you send.</li>
+                    </ul>
+                    <div class="guide-tip">
+                        <strong><i class="fas fa-lightbulb"></i> Tip</strong>
+                        Upload your videos to Cloudinary, copy the “Video URL”, and send to your developer to paste into <code>EXPLAINER_VIDEO_URLS</code> for the right week.
+                    </div>
+                </section>
+
+                <!-- Quick links -->
+                <section class="guide-section">
+                    <h2><i class="fas fa-link"></i> Quick links (what students see)</h2>
+                    <div class="guide-links">
+                        <a href="index.html"><i class="fas fa-home"></i> Landing</a>
+                        <a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+                        <a href="quiz.html"><i class="fas fa-brain"></i> Assessment</a>
+                        <a href="journey.html"><i class="fas fa-rocket"></i> Journey</a>
+                        <a href="curriculum/index.html"><i class="fas fa-route"></i> Full Curriculum</a>
+                        <a href="results.html"><i class="fas fa-chart-line"></i> Results</a>
+                    </div>
+                </section>
+
+                <!-- One line -->
+                <section class="guide-section gold" style="text-align: center;">
+                    <p style="font-size: 1.1rem; margin: 0; font-style: italic;">"You don't need to become someone else. You need to understand yourself."</p>
+                    <p style="margin-top: 0.5rem; font-weight: 600;">— You’re not alone; the system is built around your framework.</p>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-text"><i class="fas fa-heart"></i> NACOSS Queens Program</p>
+                <p class="footer-copyright">&copy; 2026 NACOSS Queens. All rights reserved.</p>
+                <p style="margin-top: 0.5rem;"><a href="index.html" style="color: rgba(255,255,255,0.9);">Back to main site</a></p>
+            </div>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

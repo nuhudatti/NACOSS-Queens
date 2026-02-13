@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="description" content="Your Identity Matrix Assessment Results">
+    <title>Assessment Results – Identity Matrix</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="results-container">
+        <div class="result-card" id="resultCard">
+            <div class="result-icon" id="resultIcon">
+                <i class="fas fa-award"></i>
+            </div>
+            <h1 class="result-title">Assessment Complete</h1>
+            <p class="result-subtitle">Congratulations, <span id="userName"></span></p>
+            
+            <div class="queen-type" id="queenType"></div>
+            <div class="score-display">
+                Assessment Score: <span id="userScore"></span>
+            </div>
+            
+            <div class="result-description" id="resultDescription"></div>
+            
+            <div class="action-buttons">
+                <button class="action-btn btn-primary" onclick="startGrowthJourney()">
+                    <i class="fas fa-rocket"></i>
+                    <span>Start Growth Journey</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="backToDashboard()">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Dashboard</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="shareResult()">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Share Results</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="viewLeaderboard()">
+                    <i class="fas fa-trophy"></i>
+                    <span>View Leaderboard</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Growth Journey CTA Section -->
+        <div class="growth-journey-cta">
+            <div class="cta-content">
+                <h2>
+                    <i class="fas fa-rocket"></i>
+                    Ready to Transform?
+                </h2>
+                <p>Start your 12-Week Growth Journey with structured challenges, tech projects, and measurable progress tracking.</p>
+                <button class="action-btn btn-primary" onclick="startGrowthJourney()" style="font-size: 1.2rem; padding: 1.25rem 3rem;">
+                    <i class="fas fa-play"></i>
+                    <span>Start Growth Journey</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Growth Journey Section (Hidden - moved to journey.html) -->
+        <div class="growth-journey-section" id="growthJourneySection" style="display: none;">
+            <h2 class="section-title">
+                <i class="fas fa-rocket"></i>
+                Your 12-Week Growth Journey
+            </h2>
+            <p class="section-subtitle">Transform your identity into measurable growth through tech-driven challenges</p>
+            
+            <div class="journey-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="progressPercentage">0%</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalPoints">0</div>
+                    <div class="stat-label">Total Points</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="badgesCount">0</div>
+                    <div class="stat-label">Badges Earned</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="skillIndexScore">0</div>
+                    <div class="stat-label">Skill Index</div>
+                </div>
+            </div>
+            
+            <div class="current-week-card">
+                <div class="week-header">
+                    <span class="week-number">Week <span id="currentWeekNumber">1</span></span>
+                    <span class="week-status" id="weekStatus">Ready to Start</span>
+                </div>
+                <h3 class="week-title" id="currentWeekTitle"></h3>
+                <p class="week-description" id="currentWeekDescription"></p>
+                
+                <div class="week-details">
+                    <div class="detail-item">
+                        <i class="fas fa-book"></i>
+                        <div>
+                            <strong>Study Focus:</strong>
+                            <span id="weekStudy"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-film"></i>
+                        <div>
+                            <strong>Movie:</strong>
+                            <span id="weekMovie"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-tasks"></i>
+                        <div>
+                            <strong>Activity:</strong>
+                            <span id="weekActivity"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tech-challenge-card">
+                    <div class="challenge-header">
+                        <i class="fas fa-code"></i>
+                        <h4>Tech Challenge</h4>
+                        <span class="challenge-points" id="challengePoints">+50 Points</span>
+                    </div>
+                    <h5 id="challengeTitle"></h5>
+                    <p id="challengeDescription"></p>
+                    <div class="challenge-skills" id="challengeSkills"></div>
+                    <button class="challenge-btn" id="startChallengeBtn" onclick="startWeekChallenge()">
+                        <i class="fas fa-play"></i>
+                        <span>Start Challenge</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="badges-section">
+                <h3 class="section-subtitle">
+                    <i class="fas fa-trophy"></i>
+                    Your Badges
+                </h3>
+                <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+            
+            <div class="journey-actions">
+                <button class="action-btn btn-primary" onclick="backToDashboard()">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Dashboard</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="viewFullJourney()">
+                    <i class="fas fa-map"></i>
+                    <span>View Full Journey Map</span>
+                </button>
+                <button class="action-btn btn-secondary" onclick="viewSkillIndex()">
+                    <i class="fas fa-chart-line"></i>
+                    <span>View Skill Index Dashboard</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="quote-section">
+            <blockquote class="quote">
+                <p>"Now that you know your pattern… The real question is — will you grow it or let it control you?"</p>
+                <cite class="quote-author">— Miss Jennifer Ufedo Sunday, NACOSS Queens Program Director</cite>
+            </blockquote>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script src="growth-journey.js"></script>
+    <script src="results.js"></script>
+    <script src="mobile-nav.js"></script>
+</body>
+</html>
